@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gausvik Group Ltd.</title>
+  <meta name="description" content="Gausvik Group Ltd. is a private investment company based in Alberta, Canada." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:    #c9a84c;
+      --gold-lt: #e2c97e;
+      --black:   #080808;
+      --card:    #111111;
+      --border:  rgba(201,168,76,0.18);
+      --muted:   #888;
+      --text:    #f0f0f0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      background: rgba(8,8,8,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav img.nav-logo { height: 44px; width: auto; }
+    nav a.nav-contact {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 8px 20px;
+      border-radius: 4px;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav a.nav-contact:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 40%, rgba(201,168,76,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-logo {
+      width: min(220px, 55vw);
+      margin-bottom: 40px;
+      filter: drop-shadow(0 4px 32px rgba(201,168,76,0.25));
+    }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: #fff;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p.tagline {
+      margin-top: 20px;
+      font-size: clamp(14px, 2vw, 18px);
+      color: var(--muted);
+      font-weight: 400;
+      max-width: 480px;
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+    }
+    .hero-divider {
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      margin: 36px auto 0;
+      opacity: 0.6;
+    }
+
+    /* ── Section ── */
+    section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 96px 24px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .section-body {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 600px;
+    }
+
+    /* ── About ── */
+    #about { border-top: 1px solid rgba(255,255,255,0.05); }
+
+    /* ── Portfolio ── */
+    #portfolio { border-top: 1px solid rgba(255,255,255,0.05); }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .portfolio-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 32px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .portfolio-card:hover {
+      border-color: rgba(201,168,76,0.5);
+      transform: translateY(-2px);
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 4px;
+      padding: 4px 10px;
+      margin-bottom: 20px;
+    }
+    .card-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .card-location {
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 16px;
+      letter-spacing: 0.04em;
+    }
+    .card-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .card-link {
+      display: inline-block;
+      margin-top: 24px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      padding-bottom: 2px;
+      transition: border-color 0.2s;
+    }
+    .card-link:hover { border-color: var(--gold); }
+
+    /* ── Contact ── */
+    #contact { border-top: 1px solid rgba(255,255,255,0.05); }
+    .contact-box {
+      margin-top: 48px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 48px;
+      max-width: 600px;
+    }
+    .contact-box p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    .contact-box input,
+    .contact-box textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: #fff;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 14px;
+    }
+    .contact-box input::placeholder,
+    .contact-box textarea::placeholder { color: #555; }
+    .contact-box input:focus,
+    .contact-box textarea:focus { border-color: rgba(201,168,76,0.5); }
+    .contact-box textarea { resize: vertical; min-height: 120px; }
+    .contact-box button {
+      width: 100%;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+    }
+    .contact-box button:hover { background: var(--gold-lt); }
+    .contact-box button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .form-msg {
+      margin-top: 14px;
+      font-size: 13px;
+      text-align: center;
+      min-height: 20px;
+    }
+    .form-msg.success { color: #4ade80; }
+    .form-msg.error   { color: #f87171; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 36px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer p { font-size: 13px; color: #444; }
+    footer img { height: 32px; opacity: 0.5; }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      nav { padding: 16px 20px; }
+      section { padding: 72px 20px; }
+      .contact-box { padding: 32px 24px; }
+      footer { padding: 28px 20px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <img class="nav-logo" src="assets/logo.png" alt="Gausvik Group" />
+    <a class="nav-contact" href="#contact">Contact</a>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <img class="hero-logo" src="assets/logo.png" alt="Gausvik Group Ltd." />
+    <h1>Building <span>Alberta's</span><br>Best Businesses</h1>
+    <p class="tagline">
+      Gausvik Group Ltd. is a private investment company focused on acquiring and operating
+      premium fitness and wellness businesses across Alberta.
+    </p>
+    <div class="hero-divider"></div>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <p class="section-label">About</p>
+    <h2 class="section-title">Investing in<br>Communities</h2>
+    <p class="section-body">
+      Gausvik Group Ltd. is a privately held Alberta company built on the belief that
+      great businesses create great communities. We take a hands-on approach —
+      acquiring properties where we can add real value, and operating them with a
+      commitment to quality, culture, and long-term growth.
+    </p>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio">
+    <p class="section-label">Portfolio</p>
+    <h2 class="section-title">Our Properties</h2>
+    <div class="portfolio-grid">
+
+      <div class="portfolio-card">
+        <span class="card-tag">Fitness</span>
+        <p class="card-name">Iron Lore Gym</p>
+        <p class="card-location">Beaumont, Alberta</p>
+        <p class="card-desc">
+          A premium fitness facility serving the Beaumont community with state-of-the-art
+          equipment, personal training, and an elite training environment.
+        </p>
+        <a class="card-link" href="https://loregym.com" target="_blank" rel="noopener">
+          Visit loregym.com &rarr;
+        </a>
+      </div>
+
+      <div class="portfolio-card">
+        <span class="card-tag">Fitness &middot; Opening Soon</span>
+        <p class="card-name">Iron Lore Gym</p>
+        <p class="card-location">Edmonton, Alberta</p>
+        <p class="card-desc">
+          Iron Lore's second location brings the same premium training experience
+          to Edmonton — expanding access to world-class fitness in Alberta's capital.
+        </p>
+        <a class="card-link" href="https://loregym.com/edmonton" target="_blank" rel="noopener">
+          Learn more &rarr;
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="contact-box">
+      <p>
+        For investment inquiries, partnership opportunities, or general correspondence,
+        send us a message and we'll get back to you.
+      </p>
+      <form id="contact-form">
+        <input type="text"  name="name"    placeholder="Your name"    required autocomplete="name" />
+        <input type="email" name="email"   placeholder="Your email"   required autocomplete="email" />
+        <input type="text"  name="subject" placeholder="Subject" />
+        <textarea           name="message" placeholder="Your message" required></textarea>
+        <button type="submit" id="submit-btn">Send Message</button>
+        <p class="form-msg" id="form-msg"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; <span id="yr"></span> Gausvik Group Ltd. &mdash; All rights reserved.</p>
+    <img src="assets/logo.png" alt="Gausvik Group" />
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Contact form — posts to /contact endpoint, email stays server-side
+    const form = document.getElementById('contact-form');
+    const btn  = document.getElementById('submit-btn');
+    const msg  = document.getElementById('form-msg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      msg.textContent = '';
+      msg.className = 'form-msg';
+
+      const data = Object.fromEntries(new FormData(form));
+      try {
+        const res = await fetch('/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        if (!res.ok) throw new Error();
+        msg.textContent = 'Message sent. We\'ll be in touch.';
+        msg.classList.add('success');
+        form.reset();
+      } catch {
+        msg.textContent = 'Something went wrong. Please try again.';
+        msg.classList.add('error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Message';
+      }
+    });
+  </script>
+
+</body>
+</html>
